@@ -1,0 +1,10 @@
+#!name=V.PS 服务器监控
+#!desc=查看 V.PS 官方流量配额与本机 CPU/内存/实时流量对比
+#!author=V.PS-Surge-Panel
+#!howto=把 argument 中的 YOUR_VPS_IP、YOUR_SERVICE_ID、YOUR_VMID、YOUR_REFRESH_TOKEN 替换为实际值（认证推荐 refresh_token，也可改用 user=&pass= 或 basic=）。url 为可选本机 servertraffic.py 地址，不使用可删去；total_gb 填月流量上限（如 1000，留空或 0 表示仅显示双向流量）；show_local=0 可隐藏本机流量对比行但保留本机 CPU/内存。默认 update-interval=-1（点击面板手动刷新），如需每小时自动刷新可改为 3600。
+
+[Panel]
+VPSServerInfo = script-name=VPSServerInfo,update-interval=-1
+
+[Script]
+VPSServerInfo = type=generic,script-path=https://raw.githubusercontent.com/zhiluop/useself/master/surge/vps-serverinfo.js,timeout=15,argument=url=http://YOUR_VPS_IP:7122&service_id=YOUR_SERVICE_ID&vmid=YOUR_VMID&refresh_token=YOUR_REFRESH_TOKEN&total_gb=1000&name=V.PS Monitor&icon=bolt.horizontal.icloud.fill&show_local=1
